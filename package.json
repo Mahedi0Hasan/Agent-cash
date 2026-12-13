@@ -1,39 +1,38 @@
 {
   "dependencies": {
-    "@hatch/space-sdk": "file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz",
-    "@pdf-lib/fontkit": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/2a331dee0acd6a92164bf0e6d20bdf1c48a54b202678bbeb10655ca8b1a2d1561e6eeaaacd36e0176f5e7c2c7bb6fc7e2046c6df341c8914969771a4512be366.tgz",
-    "@tanstack/react-query": "5.100.10",
-    "drizzle-orm": "0.45.2",
-    "lucide-react": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/dbcbef5279ca43f741c22090b70270ed06ae62713bc9dd82ca9e2d4d3269be0957e043296df95c74182b813a17da3ef507762fba02bf347dc119493e13fa7f17.tgz",
-    "pdf-lib": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/57f9a9c890284ec3787273f7d6f734c1f340d7ea76d1ebeaaa76a9d0a2e8454374624fe9df0379d83384b0be2804570b75befa865a4a3edcc9220a3aee3fd72f.tgz",
-    "react": "19.2.5",
-    "react-dom": "19.2.5",
-    "recharts": "2.15.3",
-    "regenerator-runtime": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/7589e11e1d2726831f9e466ce869a684592700646b2f39cebb99dcf4c2fe109c46bebc7a1fbb5eb9ebea56a0ae3dc3cafffdde0ebae34217a15d5c7d72790677.tgz",
-    "zod": "4.4.3"
+    "@libsql/client": "^0.15.0",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@tanstack/react-query": "^5.62.0",
+    "drizzle-orm": "^0.44.0",
+    "lucide-react": "^0.469.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "regenerator-runtime": "^0.14.1",
+    "zod": "^3.25.0"
   },
+  "description": "Agent Banking Hisab \u2014 Bengali daily cash ledger for Eastern Bank PLC agent banking (standalone Vercel version)",
   "devDependencies": {
-    "@types/bun": "1.4.2",
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
-    "tailwindcss": "4.1.13",
-    "tailwindcss-safe-area": "1.3.0",
-    "typescript": "5.6.3"
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
   },
-  "name": "hatch-ts-space-agent-banking-hisab",
-  "overrides": {
-    "@pdf-lib/standard-fonts": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/854df404af4850dfecbb4327f5576554ab16052e86ca155faa3c25d458d93784f13fa702c348cfdb0ed5dc77f9b97eccd00649d7abdecbdc84d27cbb49ae7d64.tgz",
-    "@pdf-lib/upng": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/7502b6154310b68c153f4d26b4892cae56617455d064f0beb5a8a1d6ae02bcf679bea77147f2ca05a160d2801fcddd469476575d23dd41fcd09edf95886bc421.tgz",
-    "pako": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/e212c1f0fcb8cd971ee6ce3277d5f3a29ab056fff218d855d4197c353982ab5efadc778adbe130553bfe95e19e2f5dc39e1db07dbaa8c153d70883b4cf8b5a63.tgz",
-    "tslib": "file:/home/hatch/workspace/space-deps/agent-banking-hisab/5e78b7e4d2b38e032bc1ebf2b074c202bb4b0e93efc9ef3357fd04e04c989f8dcfeffeeabd0c0f87d0469077b06ccba5567b5b8a099c4fbadd5f704da3dc1126.tgz"
+  "engines": {
+    "node": ">=18"
   },
-  "packageManager": "bun@1.3.10",
+  "name": "agent-cash",
   "private": true,
   "scripts": {
-    "build": "bun run build:server && bun run build:client",
-    "build:client": "bun ./client/build.mjs",
-    "build:server": "cd server && bun build ./src/actions.ts --target=bun --outfile=./dist/actions.js",
-    "typecheck": "bun x tsc --noEmit -p client/tsconfig.json && bun x tsc --noEmit -p server/tsconfig.json"
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
   },
-  "type": "module"
+  "type": "module",
+  "version": "1.0.0"
 }

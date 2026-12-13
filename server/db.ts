@@ -9,7 +9,12 @@
 // works without running migrations by hand. The app starts empty — no
 // seeded rows; this is a real money ledger.
 
-import { createClient } from "@libsql/client";
+// NOTE: the Turso client is imported from "@libsql/client/web" (pure
+// HTTP, no native binary). The default "@libsql/client" Node entry loads
+// the native `libsql` package, which crashes Vercel serverless functions
+// at import time (FUNCTION_INVOCATION_FAILED). The native client is only
+// loaded for the local file-database fallback in dev.
+
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 
@@ -75,14 +80,17 @@ export function getDb(): Promise<Db> {
       const authToken = process.env.TURSO_AUTH_TOKEN;
       let client;
       if (url) {
+        const { createClient } = await import("@libsql/client/web");
         client = createClient({ url, authToken });
       } else if (process.env.VERCEL) {
         console.warn(
-          "TURSO_DATABASE_URL is not set — using an ephemeral /tmp file database. " +
-            "Hisab data will NOT persist. Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN.",
+          "TURSO_DATABASE_URL is not set — hisab data will NOT persist. " +
+            "Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN.",
         );
-        client = createClient({ url: "file:/tmp/agent-cash-local.db" });
+        const { createClient } = await import("@libsql/client/web");
+        client = createClient({ url: "libsql://invalid.invalid", authToken });
       } else {
+        const { createClient } = await import("@libsql/client");
         client = createClient({ url: "file:local.db" });
       }
       for (const sql of CREATE_TABLES) {
